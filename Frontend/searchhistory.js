@@ -1,5 +1,5 @@
 
-const API_URL = "https://flowerpower-xlz4.onrender.com/";
+const API_URL = "https://plant-it-all-backend.onrender.com";
 
 // Display saved searches
 async function getSearchHistory() {
