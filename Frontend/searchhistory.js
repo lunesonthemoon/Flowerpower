@@ -1,7 +1,7 @@
 
-const API_URL = "https://flowerpower-xlz4.onrender.com";
+const API_URL = "https://flowerpower-xlz4.onrender.com/";
 
-// Retrieve search history
+// Display saved searches
 async function getSearchHistory() {
     const historySection = document.getElementById("searchHistorySection");
     const historyContainer = document.getElementById("searchHistory");
@@ -10,41 +10,34 @@ async function getSearchHistory() {
         const response = await fetch(`${API_URL}/api/search-history`);
 
         if (!response.ok) {
-            throw new Error("Could not retrieve search history");
+            throw new Error(`History request failed: ${response.status}`);
         }
 
         const history = await response.json();
-
         historyContainer.replaceChildren();
-
-        if (!Array.isArray(history) || history.length === 0) {
-            historySection.hidden = true;
-            return;
-        }
 
         history.forEach(item => {
             const entry = document.createElement("p");
+            const name = document.createElement("strong");
+            const date = document.createElement("small");
 
-            const searchName = document.createElement("strong");
-            searchName.textContent = item.searchQuery;
-
-            const searchDate = document.createElement("small");
-            searchDate.textContent =
+            name.textContent = item.searchQuery;
+            date.textContent =
                 " - " + new Date(item.dateSearched).toLocaleString();
 
-            entry.append(searchName, searchDate);
+            entry.append(name, date);
             historyContainer.appendChild(entry);
         });
 
         historySection.hidden = false;
 
     } catch (error) {
-        console.error("Search history unavailable:", error);
+        console.error("Search history error:", error);
         historySection.hidden = true;
     }
 }
 
-// Save a search to MongoDB
+// Save searches
 async function saveSearch(searchQuery) {
     try {
         const response = await fetch(`${API_URL}/api/search-history`, {
@@ -56,7 +49,7 @@ async function saveSearch(searchQuery) {
         });
 
         if (!response.ok) {
-            throw new Error("Could not save search");
+            throw new Error(`Save failed: ${response.status}`);
         }
 
         await getSearchHistory();
@@ -66,5 +59,4 @@ async function saveSearch(searchQuery) {
     }
 }
 
-// Load history when the page opens
 document.addEventListener("DOMContentLoaded", getSearchHistory);
