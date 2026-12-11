@@ -11,16 +11,16 @@ function resetForm() {
     let form = document.getElementById("myForm");
     html.reset();
 }
-
 btnclick.addEventListener("click", () => {
-    
+
     const searchQuery = inputBox.value.trim();
 
-if (!searchQuery) return;
+    if (!searchQuery) return;
 
-saveSearch(searchQuery);
+    saveSearch(searchQuery);
+
+    // Your existing plant search code continues below...
     
-    // 1. Clear previous results immediately
     result_img.innerHTML = "";
     plant_name.innerHTML = "";
     sci_name.innerHTML = "";
