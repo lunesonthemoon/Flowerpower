@@ -1,5 +1,5 @@
 
-const API_URL = "https://YOUR-BACKEND-NAME.onrender.com";
+const API_URL = "https://flowerpower-xlz4.onrender.com";
 
 // Retrieve search history
 async function getSearchHistory() {
