@@ -10,8 +10,7 @@ let genus_name = document.querySelector("#genus");
 function resetForm() {
     let form = document.getElementById("myForm");
     html.reset();
-}
-btnclick.addEventListener("click", () => {
+}btnclick.addEventListener("click", () => {
 
     const searchQuery = inputBox.value.trim();
 
@@ -19,8 +18,7 @@ btnclick.addEventListener("click", () => {
 
     saveSearch(searchQuery);
 
-    // Your existing plant search code continues below...
-    
+    // Clear previous results PLEASE WORKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
     result_img.innerHTML = "";
     plant_name.innerHTML = "";
     sci_name.innerHTML = "";
@@ -28,6 +26,7 @@ btnclick.addEventListener("click", () => {
     container.innerHTML = "";
     genus_name.innerHTML = "";
 
+    // Continue with your existing Trefle API search HELP MEEEEEEEEEEEEE
     let url = new URL('https://trefle.io/api/v1/plants/search');
     url.searchParams.set('token', "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
     url.searchParams.set('q', inputBox.value);
