@@ -1,6 +1,4 @@
-
 (() => {
-
 let inputBox = document.getElementById("inputBox");
 let btnclick = document.querySelector("button#search");
 let container = document.querySelector("#year");
@@ -10,7 +8,14 @@ let sci_name = document.querySelector("#sci-name");
 let fam_name = document.querySelector("#family-name");
 let genus_name = document.querySelector("#genus");
 
-let isSearching = false;
+// Display search messages without changing your HTML file.
+let searchStatus = document.createElement("p");
+searchStatus.id = "search-status";
+
+let searchBox = document.querySelector(".search-box");
+if (searchBox) {
+    searchBox.insertAdjacentElement("afterend", searchStatus);
+}
 
 function resetForm() {
     let form = document.getElementById("myForm");
@@ -19,125 +24,114 @@ function resetForm() {
     }
 }
 
-if (btnclick && inputBox && !btnclick.dataset.searchHandlerAttached) {
+btnclick.addEventListener("click", () => {
 
-    btnclick.dataset.searchHandlerAttached = "true";
+    const searchQuery = inputBox.value.trim();
 
-    btnclick.addEventListener("click", () => {
+    if (!searchQuery) {
+        searchStatus.textContent = "Please enter a plant name.";
+        return;
+    }
 
-        const searchQuery = inputBox.value.trim();
-
-        if (!searchQuery || isSearching) return;
-
-        isSearching = true;
-        btnclick.disabled = true;
-
-        // Save search history without stopping the plant search.
-        if (typeof saveSearch === "function") {
+    // Save search history without stopping the plant search.
+    if (typeof saveSearch === "function") {
+        try {
             Promise.resolve(saveSearch(searchQuery)).catch(error => {
                 console.error("Search history error:", error);
             });
+        } catch (error) {
+            console.error("Search history error:", error);
         }
+    }
 
-        // Clear previous results before displaying new results.
-        result_img.innerHTML = "";
-        plant_name.querySelector(".plant-common-name")?.remove();
-        sci_name.textContent = "";
-        fam_name.textContent = "";
-        container.textContent = "";
-        genus_name.textContent = "";
+    // Clear previous results.
+    result_img.innerHTML = "";
+    plant_name.textContent = "";
+    sci_name.textContent = "";
+    fam_name.textContent = "";
+    container.textContent = "";
+    genus_name.textContent = "";
 
-        // Continue with your existing Trefle API search.
-        let url = new URL("https://trefle.io/api/v1/plants/search");
-        url.searchParams.set("token", "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
-        url.searchParams.set("q", searchQuery);
+    searchStatus.textContent = "Searching for plants...";
 
-        fetch(url.href)
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error("Trefle API error: " + response.status);
-                }
-                return response.json();
-            })
-            .then(json => {
+    // Continue with your existing Trefle API search.
+    let url = new URL("https://trefle.io/api/v1/plants/search");
+    url.searchParams.set("token", "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
+    url.searchParams.set("q", searchQuery);
 
-                if (json.data && json.data.length > 0) {
+    btnclick.disabled = true;
 
-                    // Display only one result for this search.
-                    displayImage(json.data[0].image_url);
-                    updateCommonName(json.data[0].common_name);
-                    updateScientificName(json.data[0].scientific_name);
-                    updateFamilyCommonName(json.data[0].family_common_name);
-                    updateDiscovery(json.data[0].year);
-                    updateGenus(json.data[0].genus);
+    fetch(url.href)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Trefle API error: " + response.status);
+            }
+            return response.json();
+        })
+        .then(json => {
 
-                } else {
-                    plant_name.textContent = "No plants found.";
-                }
-            })
-            .catch(error => {
-                console.error("Plant search error:", error);
-                plant_name.textContent = "Unable to load plant results.";
-            })
-            .finally(() => {
-                isSearching = false;
-                btnclick.disabled = false;
-            });
-    });
-}
+            if (json.data && json.data.length > 0) {
 
-// Display plant image without duplicating previous images.
+                displayImage(json.data[0].image_url);
+                updateCommonName(json.data[0].common_name);
+                updateScientificName(json.data[0].scientific_name);
+                updateFamilyCommonName(json.data[0].family_common_name);
+                updateDiscovery(json.data[0].year);
+                updateGenus(json.data[0].genus);
+
+                //searchStatus.textContent = "Search results found!";
+
+            } else {
+               // searchStatus.textContent = "No plants found. Try another plant name.";
+            }
+        })
+        .catch(error => {
+            console.error("Plant search error:", error);
+            searchStatus.textContent =
+                "Unable to load plant results. Please check the API connection and try again.";
+        })
+        .finally(() => {
+            btnclick.disabled = false;
+        });
+});
+
 function displayImage(imageUrl) {
 
-    result_img.innerHTML = "";
-
     if (!imageUrl) {
-        result_img.textContent = "No image available.";
+        result_img.textContent = "No plant image available.";
         return;
     }
 
     let plantImage = document.createElement("img");
     plantImage.src = imageUrl;
 
+    // Force square dimensions and crop to fill.
     plantImage.style.width = "100%";
     plantImage.style.height = "300px";
     plantImage.style.objectFit = "cover";
 
+    result_img.innerHTML = "";
     result_img.appendChild(plantImage);
 }
 
-// Update common name without removing the original heading icon.
 function updateCommonName(name) {
-
-    let nameElement = plant_name.querySelector(".plant-common-name");
-
-    if (!nameElement) {
-        nameElement = document.createElement("span");
-        nameElement.className = "plant-common-name";
-        plant_name.appendChild(nameElement);
-    }
-
-    nameElement.textContent = name || "Unknown Plant";
+    plant_name.textContent = name || "Unknown Plant";
 }
 
-// Replace previous scientific name.
 function updateScientificName(ScientificName) {
     sci_name.textContent = ScientificName || "Unknown Plant";
 }
 
-// Replace previous family name.
 function updateFamilyCommonName(FamilyName) {
     fam_name.textContent = FamilyName || "Unknown Plant";
 }
 
-// Replace previous discovery year.
 function updateDiscovery(Discovery) {
     container.textContent = Discovery || "Unknown Date";
 }
 
-// Replace previous genus.
 function updateGenus(Genus) {
     genus_name.textContent = Genus || "Unknown";
 }
-
 })();
+///AAAAAAAAAAAAA
