@@ -49,7 +49,7 @@ if (btnclick && inputBox && !btnclick.dataset.searchHandlerAttached) {
 
         // Continue with your existing Trefle API search.
         let url = new URL("https://trefle.io/api/v1/plants/search");
-        url.searchParams.set("token", "usr-a7nuvy_6p6pRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
+        url.searchParams.set("token", "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
         url.searchParams.set("q", searchQuery);
 
         fetch(url.href)
