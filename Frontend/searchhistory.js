@@ -1,18 +1,11 @@
 
 const API_URL = "https://plant-it-all-backend.onrender.com";
 
-let savedSearches = [];
-
-const inputBox = document.getElementById("inputBox");
-const historySection = document.getElementById("searchHistorySection");
-const historyContainer = document.getElementById("searchHistory");
-const searchButton = document.getElementById("search");
-
-// Keep search suggestions hidden when the page loads.
-historySection.hidden = true;
-
-// Load saved searches without displaying the full history.
+// Display saved searches
 async function getSearchHistory() {
+    const historySection = document.getElementById("searchHistorySection");
+    const historyContainer = document.getElementById("searchHistory");
+
     try {
         const response = await fetch(`${API_URL}/api/search-history`);
 
@@ -21,78 +14,30 @@ async function getSearchHistory() {
         }
 
         const history = await response.json();
+        historyContainer.replaceChildren();
 
-        savedSearches = Array.isArray(history) ? history : [];
+        history.forEach(item => {
+            const entry = document.createElement("p");
+            const name = document.createElement("strong");
+            const date = document.createElement("small");
+
+            name.textContent = item.searchQuery;
+            date.textContent =
+                " - " + new Date(item.dateSearched).toLocaleString();
+
+            entry.append(name, date);
+            historyContainer.appendChild(entry);
+        });
+
+        historySection.hidden = history.length === 0;
 
     } catch (error) {
         console.error("Search history error:", error);
-        savedSearches = [];
         historySection.hidden = true;
     }
 }
 
-// Display matching suggestions while the user types.
-function showSuggestions(query) {
-    historyContainer.replaceChildren();
-
-    query = query.trim();
-
-    if (!query) {
-        historySection.hidden = true;
-        return;
-    }
-
-    const matches = savedSearches.filter(item => {
-        const searchText = item.searchQuery || "";
-
-        return searchText.toLowerCase().includes(query.toLowerCase());
-    });
-
-    if (matches.length === 0) {
-        historySection.hidden = true;
-        return;
-    }
-
-    matches.slice(0, 6).forEach(item => {
-        const suggestion = document.createElement("div");
-
-        suggestion.className = "search-suggestion";
-        suggestion.textContent = item.searchQuery;
-
-        suggestion.addEventListener("click", () => {
-            inputBox.value = item.searchQuery;
-
-            historySection.hidden = true;
-
-            searchButton.click();
-        });
-
-        historyContainer.appendChild(suggestion);
-    });
-
-    historySection.hidden = false;
-}
-
-// Listen for typing in the search bar.
-inputBox.addEventListener("input", () => {
-    showSuggestions(inputBox.value);
-});
-
-// Hide suggestions when the user clicks outside the search box.
-document.addEventListener("click", event => {
-    if (!event.target.closest(".search-box")) {
-        historySection.hidden = true;
-    }
-});
-
-// Hide suggestions when the user presses Escape.
-inputBox.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-        historySection.hidden = true;
-    }
-});
-
-// Save searches to MongoDB without displaying the entire history.
+// Save searches
 async function saveSearch(searchQuery) {
     try {
         const response = await fetch(`${API_URL}/api/search-history`, {
@@ -107,18 +52,55 @@ async function saveSearch(searchQuery) {
             throw new Error(`Save failed: ${response.status}`);
         }
 
-        // Update suggestions immediately.
-        savedSearches = [
-            { searchQuery },
-            ...savedSearches.filter(
-                item => item.searchQuery.toLowerCase() !== searchQuery.toLowerCase()
-            )
-        ];
+        await getSearchHistory();
 
     } catch (error) {
         console.error("Could not save search:", error);
     }
 }
 
-// Load search history silently when the page opens.
-getSearchHistory();
+// Clear all saved searches
+async function clearSearchHistory() {
+
+    const confirmClear = confirm(
+        "Are you sure you want to delete your entire search history?"
+    );
+
+    if (!confirmClear) return;
+
+    const clearButton = document.getElementById("clearHistory");
+    clearButton.disabled = true;
+
+    try {
+        const response = await fetch(`${API_URL}/api/search-history`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error(`Could not clear history: ${response.status}`);
+        }
+
+        document.getElementById("searchHistory").replaceChildren();
+        document.getElementById("searchHistorySection").hidden = true;
+
+        alert("Search history cleared successfully!");
+
+    } catch (error) {
+        console.error("Clear history error:", error);
+        alert("Unable to clear search history. Please try again.");
+
+    } finally {
+        clearButton.disabled = false;
+    }
+}
+
+// Connect Clear History button
+document.addEventListener("DOMContentLoaded", () => {
+    getSearchHistory();
+
+    const clearButton = document.getElementById("clearHistory");
+
+    if (clearButton) {
+        clearButton.addEventListener("click", clearSearchHistory);
+    }
+});
