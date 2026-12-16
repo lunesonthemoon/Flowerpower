@@ -14,6 +14,7 @@
 .body {
     background: #333c49;
     color: #333;
+    min-height: 100vh;
 }
 
 .flower-bg {
@@ -91,38 +92,79 @@ button .search {
     align-content: center;
 }
 
-/* =========================================
-   SEARCH SUGGESTIONS DROPDOWN
-   ========================================= */
+/* ==========================================
+   SEARCH HISTORY DROPDOWN
+========================================== */
 
-/* not a thing in sight */
+.search-box {
+    position: relative;
+    z-index: 1000;
+}
+
+/* Hide dropdown when there are no suggestions. */
 #searchHistorySection[hidden] {
     display: none !important;
 }
 
-/* droppppppppppppppping */
+/* Dropdown positioning and appearance. */
 #searchHistorySection {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 5px);
     left: 0;
     width: 100%;
-    margin-top: 5px;
-    padding: 5px 0;
-    background-color: #ffffff;
+    max-height: 300px;
+    overflow-y: auto;
+    background: #ffffff;
     border: 1px solid #dddddd;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    z-index: 1001;
-    max-height: 250px;
+    z-index: 9999;
+    padding: 10px;
+}
+
+/* Dropdown heading. */
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 8px;
+    gap: 10px;
+}
+
+.history-heading h2 {
+    font-size: 16px;
+    margin: 0;
+    color: #333333;
+}
+
+/* Clear History button. */
+.history-heading button {
+    margin-left: 0;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #72c5c7;
+    color: #333333;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.history-heading button:hover {
+    background: #5bb2b5;
+}
+
+/* Search history suggestions container. */
+#searchHistory {
+    max-height: 230px;
     overflow-y: auto;
 }
 
-
-.search-suggestion {
+/* Individual suggestions. */
+#searchHistory p {
     font-family: "Mona Sans", sans-serif;
     font-size: 15px;
     color: #333333;
-    background-color: #ffffff;
+    background: #ffffff;
     padding: 12px 18px;
     margin: 0;
     cursor: pointer;
@@ -130,19 +172,40 @@ button .search {
     transition: background-color 0.2s ease;
 }
 
-
-.search-suggestion:last-child {
-    border-bottom: none;
+/* Suggestion text. */
+#searchHistory p strong {
+    font-weight: 600;
 }
 
-/* highlight suggests */
-.search-suggestion:hover {
+#searchHistory p small {
+    font-size: 11px;
+    color: #888888;
+}
+
+/* Hover effect. */
+#searchHistory p:hover {
     background-color: #e8f5f5;
     color: #222222;
 }
 
-/*mobile things. */
+#searchHistory p:last-child {
+    border-bottom: none;
+}
+
+/* Search status messages. */
+#search-status {
+    text-align: center;
+    color: #ffffff;
+    margin: 10px auto;
+    font-size: 14px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
 @media (max-width: 480px) {
+
     .search-box {
         width: 100%;
     }
@@ -150,48 +213,9 @@ button .search {
     #searchHistorySection {
         width: 100%;
     }
-}
 
-/* CLEARRRRRRRRRRRRRRRRRRR */
+    .search-box {
+        padding-left: 15px;
+    }
 
-/* Search History Dropdown */
-
-.search-box {
-    position: relative;
-}
-
-#searchHistorySection {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    max-height: 300px;
-    overflow-y: auto;
-    background: white;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-    z-index: 9999;
-    padding: 10px;
-}
-
-#searchHistorySection[hidden] {
-    display: none !important;
-}
-
-.history-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 5px 8px;
-}
-
-.history-heading h2 {
-    font-size: 16px;
-    margin: 0;
-}
-
-#searchHistory {
-    max-height: 230px;
-    overflow-y: auto;
 }
