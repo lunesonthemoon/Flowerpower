@@ -95,12 +95,12 @@ button .search {
    SEARCH SUGGESTIONS DROPDOWN
    ========================================= */
 
-/* Hide the dropdown completely when not typing. */
+/* not a thing in sight */
 #searchHistorySection[hidden] {
     display: none !important;
 }
 
-/* Dropdown container */
+/* droppppppppppppppping */
 #searchHistorySection {
     position: absolute;
     top: 100%;
@@ -117,7 +117,7 @@ button .search {
     overflow-y: auto;
 }
 
-/* Individual search suggestions */
+
 .search-suggestion {
     font-family: "Mona Sans", sans-serif;
     font-size: 15px;
@@ -130,18 +130,18 @@ button .search {
     transition: background-color 0.2s ease;
 }
 
-/* Remove the border from the last suggestion. */
+
 .search-suggestion:last-child {
     border-bottom: none;
 }
 
-/* Highlight a suggestion when the user hovers over it. */
+/* highlight suggests */
 .search-suggestion:hover {
     background-color: #e8f5f5;
     color: #222222;
 }
 
-/* Make dropdown work on smaller screens. */
+/*mobile things. */
 @media (max-width: 480px) {
     .search-box {
         width: 100%;
@@ -150,4 +150,36 @@ button .search {
     #searchHistorySection {
         width: 100%;
     }
+}
+
+/* CLEARRRRRRRRRRRRRRRRRRR */
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-heading h2 {
+    margin-bottom: 15px;
+}
+
+#clearHistory {
+    margin-left: 0;
+    padding: 8px 15px;
+    border-radius: 5px;
+    background-color: #72c5c7;
+    color: #333;
+    cursor: pointer;
+}
+
+#clearHistory:hover {
+    background-color: #55aaad;
+}
+
+#clearHistory:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
