@@ -1,6 +1,6 @@
 
-(() => {
 
+    // IMPORTANT CONSTANT VALUES
     const inputBox = document.getElementById("inputBox");
     const btnclick = document.querySelector("button#search");
     const container = document.querySelector("#year");
@@ -25,9 +25,8 @@
         searchBox.insertAdjacentElement("afterend", searchStatus);
     }
 
-    // ==========================================
-    // SEARCH HISTORY DROPDOWN
-    // ==========================================
+    // SEARCH HISTORY DROPDOWN DO NOT MESS WITH OR SUFFER
+ 
 
     function filterSearchHistory() {
 
@@ -38,6 +37,8 @@
         const items = Array.from(historyContainer.children);
         const seen = new Set();
 
+
+          // SEARCH HISTORY CASE MATCH
         let matches = 0;
 
         items.forEach(item => {
@@ -57,7 +58,7 @@
                 return;
             }
 
-            // Prevent duplicate suggestions.
+            // WE DON'T PULL DUPES IN THIS HOUSE
             if (seen.has(normalizedText)) {
                 item.remove();
                 return;
@@ -65,7 +66,7 @@
 
             seen.add(normalizedText);
 
-            // Only show matching suggestions.
+            // 2 of a pairrrrrrrrrrrrrrrrr
             const match =
                 query.length > 0 &&
                 normalizedText.includes(query);
@@ -108,13 +109,14 @@
 
             historySection.hidden = true;
 
-            // Perform the selected search.
+            // im searching for a card like yugioh
             btnclick.click();
 
         });
     }
 
-    // Close dropdown with Escape.
+    // LEARNING HOW TO DO FUNCTIONS WITH OTHER KEYS YEAH
+    
     inputBox.addEventListener("keydown", function(event) {
 
         if (event.key === "Escape" && historySection) {
@@ -156,10 +158,8 @@
 
     }
 
-    // ==========================================
-    // ORIGINAL PLANT SEARCH FUNCTIONALITY
-    // ==========================================
-
+    // we like plants in this house 
+    
     function resetForm() {
 
         const form = document.getElementById("myForm");
@@ -179,12 +179,12 @@
             return;
         }
 
-        // Close dropdown.
+        // no dropdown for yous
         if (historySection) {
             historySection.hidden = true;
         }
 
-        // Save search history without stopping plant search.
+        // save your history without interuption
         if (typeof saveSearch === "function") {
 
             try {
@@ -199,7 +199,7 @@
 
         }
 
-        // Clear previous results.
+        // clear your last results
         result_img.innerHTML = "";
         plant_name.textContent = "";
         sci_name.textContent = "";
@@ -209,7 +209,7 @@
 
         searchStatus.textContent = "Searching for plants...";
 
-        // Existing Trefle API search.
+        // trefle searching.
         let url = new URL("https://trefle.io/api/v1/plants/search");
 
         url.searchParams.set(
@@ -251,12 +251,12 @@
 
                     updateGenus(json.data[0].genus);
 
-                    searchStatus.textContent = "Search results found!";
+                    searchStatus.textContent = "I'm blooming with knowledge!";
 
                 } else {
 
                     searchStatus.textContent =
-                        "No plants found. Try another plant name.";
+                        "This search sprouted no results";
 
                 }
 
@@ -267,7 +267,7 @@
                 console.error("Plant search error:", error);
 
                 searchStatus.textContent =
-                    "Unable to load plant results. Please check the API connection and try again.";
+                    "Can't find results. Guess it isn't growing on you";
 
             })
 
@@ -279,14 +279,12 @@
 
     });
 
-    // ==========================================
-    // ORIGINAL DISPLAY FUNCTIONS
-    // ==========================================
+    //Display
 
     function displayImage(imageUrl) {
 
         if (!imageUrl) {
-            result_img.textContent = "No plant image available.";
+            result_img.textContent = "Not a single bloom in sight";
             return;
         }
 
@@ -325,4 +323,4 @@
         genus_name.textContent = Genus || "Unknown";
     }
 
-})();
+
