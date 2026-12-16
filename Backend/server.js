@@ -11,7 +11,7 @@ app.use(cors());
 
 app.use(express.json());
 
-// MongoDB connection
+// MongoDB connection THIS IMPORTANT
 if (!process.env.MONGO_URI) {
     throw new Error("MONGO_URI is missing from .env");
 }
@@ -45,7 +45,7 @@ app.get("/", (req, res) => {
     res.send("Plant it All backend is running!");
 });
 
-// Save a search to MongoDB
+// Save a search to MongoDB 
 app.post("/api/search-history", async (req, res) => {
     try {
         const { searchQuery } = req.body;
