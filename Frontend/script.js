@@ -135,3 +135,82 @@ function updateGenus(Genus) {
 }
 })();
 ///AAAAAAAAAAAAA
+
+
+/* ==========================================
+   PLANT IT ALL - SEARCH HISTORY DROPDOWN
+========================================== */
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const searchInput = document.getElementById('inputBox');
+    const historySection = document.getElementById('searchHistorySection');
+    const historyContainer = document.getElementById('searchHistory');
+
+    if (!searchInput || !historySection || !historyContainer) return;
+
+    // Hide history when the website loads.
+    historySection.hidden = true;
+
+    // Filter existing search history.
+    function filterSearchHistory() {
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        const items = Array.from(historyContainer.children);
+        const seen = new Set();
+
+        let matches = 0;
+
+        items.forEach(item => {
+
+            const text = item.textContent.trim().toLowerCase();
+
+            if (!text) return;
+
+            // Remove duplicate suggestions.
+            if (seen.has(text)) {
+                item.remove();
+                return;
+            }
+
+            seen.add(text);
+
+            // Only show matching searches.
+            const match = query.length > 0 && text.includes(query);
+
+            item.style.display = match ? '' : 'none';
+
+            if (match) matches++;
+        });
+
+        historySection.hidden = !(query.length > 0 && matches > 0);
+    }
+
+    // Display suggestions while typing.
+    searchInput.addEventListener('input', filterSearchHistory);
+
+    // Hide suggestions when Escape is pressed.
+    searchInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            historySection.hidden = true;
+        }
+    });
+
+    // Hide suggestions when clicking outside.
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.search-box')) {
+            historySection.hidden = true;
+        }
+    });
+
+    // Watch for history entries loaded dynamically.
+    const observer = new MutationObserver(filterSearchHistory);
+
+    observer.observe(historyContainer, {
+        childList: true,
+        subtree: true
+    });
+
+});
+
