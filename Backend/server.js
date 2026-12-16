@@ -1,3 +1,4 @@
+
 const express = require("express");
 const { MongoClient } = require("mongodb");
 const cors = require("cors");
@@ -5,10 +6,8 @@ require("dotenv").config();
 
 const app = express();
 
-// Allow your Website website to access the backend
+// Allow your website to access the backend
 app.use(cors());
-
-
 
 app.use(express.json());
 
@@ -79,7 +78,11 @@ app.post("/api/search-history", async (req, res) => {
 // Retrieve search history from MongoDB
 app.get("/api/search-history", async (req, res) => {
     try {
-        const history = await collection.find({}).sort({ dateSearched: -1 }).limit(50).toArray();
+        const history = await collection
+            .find({})
+            .sort({ dateSearched: -1 })
+            .limit(50)
+            .toArray();
 
         res.json(history);
     } catch (error) {
@@ -91,4 +94,28 @@ app.get("/api/search-history", async (req, res) => {
     }
 });
 
+// Clear all search history from MongoDB
+app.delete("/api/search-history", async (req, res) => {
+    try {
+        const result = await collection.deleteMany({});
+
+        console.log(
+            `Deleted ${result.deletedCount} search history entries.`
+        );
+
+        res.status(200).json({
+            message: "Search history cleared successfully!",
+            deletedCount: result.deletedCount
+        });
+    } catch (error) {
+        console.error("Clear history error:", error);
+
+        res.status(500).json({
+            error: "Could not clear search history"
+        });
+    }
+});
+
+// Start the backend server
 startServer();
+
