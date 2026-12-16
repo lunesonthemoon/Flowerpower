@@ -1,113 +1,106 @@
+
 * {
-  margin: 0;
-  padding: 0;
-  font-family: "Poppins", sans-serif;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
 }
 
 .hdr {
-  font-weight: 800; 
-  font-style: normal;
+    font-weight: 800;
+    font-style: normal;
 }
 
 .body {
-  background: #333c49;
-  color: #333;
+    background: #333c49;
+    color: #333;
 }
 
-.flower-bg{
-  background-image: url("assets/default.png");
-  background-position: bottom;
-  background-repeat: no-repeat;
+.flower-bg {
+    background-image: url("assets/default.png");
+    background-position: bottom;
+    background-repeat: no-repeat;
 }
-
-.search-box {
-  align-content: center;
-  width: 400px;
-  background: #fff;
-  margin:auto;
-  padding-left: 30px;
-  border-radius: 5px;
-}
-
-.table-bg {
-  background-color: #72c5c7;
-  padding: 10px;
-}
-
-/*
-row {
-  display: flex;
-  align-items: center;
-  padding: 10px 20px;
-}
-*/
-
-input {
-  flex: 1;
-  height: 50px;
-  background: transparent;
-  border: 0;
-  outline: 0;
-  font-size: 18px;
-  color: #333;
-}
-
-button {
-  margin-left: 130px;
-  background: #72c5c7;
-  border: 0;
-  outline: 0;
-}
-button .fa-solid{
-   align-content: right;
-  width: 25px;
-  color: #555;
-  font-size: 22px;
-  cursor:pointer;
-  
-}
-button .search {
-   align-content: right;
-  width: 25px;
-  color: #555;
-  font-size: 22px;
-  cursor: pointer;
-}
-.result-box{
-    
-    padding: 1rem;
-  margin-left: 30%;
-  display: flex;
-  flex-direction: column;  
-  width: 220px; 
-  justify-content: center; 
-}
-
-.text-box{background-color: #000000;
-  width: 100%;
-   color: red;
-  border: 1.5px solid #000000;
-  padding: 50px;
-  margin: 20px;
-align-content: center;
-}
-
-
-/* I NEED TO BE LET OUTTTTTTTTTTTTTTTT  */
-/* Search History styling */
-
-/* Search autocomplete dropdown */
 
 .search-box {
     position: relative;
+    align-content: center;
+    width: 400px;
+    max-width: 100%;
+    background: #fff;
+    margin: auto;
+    padding-left: 30px;
+    border-radius: 5px;
     z-index: 1000;
 }
 
+.table-bg {
+    background-color: #72c5c7;
+    padding: 10px;
+}
+
+input {
+    flex: 1;
+    height: 50px;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-size: 18px;
+    color: #333;
+}
+
+button {
+    margin-left: 130px;
+    background: #72c5c7;
+    border: 0;
+    outline: 0;
+}
+
+button .fa-solid {
+    align-content: right;
+    width: 25px;
+    color: #555;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+button .search {
+    align-content: right;
+    width: 25px;
+    color: #555;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.result-box {
+    padding: 1rem;
+    margin-left: 30%;
+    display: flex;
+    flex-direction: column;
+    width: 220px;
+    justify-content: center;
+}
+
+.text-box {
+    background-color: #000000;
+    width: 100%;
+    color: red;
+    border: 1.5px solid #000000;
+    padding: 50px;
+    margin: 20px;
+    align-content: center;
+}
+
+/* =========================================
+   SEARCH SUGGESTIONS DROPDOWN
+   ========================================= */
+
+/* Hide the dropdown completely when not typing. */
 #searchHistorySection[hidden] {
     display: none !important;
 }
 
+/* Dropdown container */
 #searchHistorySection {
     position: absolute;
     top: 100%;
@@ -115,20 +108,46 @@ align-content: center;
     width: 100%;
     margin-top: 5px;
     padding: 5px 0;
-    background: white;
-    border: 1px solid #ddd;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     z-index: 1001;
+    max-height: 250px;
+    overflow-y: auto;
 }
 
+/* Individual search suggestions */
 .search-suggestion {
-    padding: 12px 20px;
+    font-family: "Mona Sans", sans-serif;
+    font-size: 15px;
+    color: #333333;
+    background-color: #ffffff;
+    padding: 12px 18px;
+    margin: 0;
     cursor: pointer;
-    color: #333;
-    background: white;
+    border-bottom: 1px solid #eeeeee;
+    transition: background-color 0.2s ease;
 }
 
+/* Remove the border from the last suggestion. */
+.search-suggestion:last-child {
+    border-bottom: none;
+}
+
+/* Highlight a suggestion when the user hovers over it. */
 .search-suggestion:hover {
     background-color: #e8f5f5;
+    color: #222222;
+}
+
+/* Make dropdown work on smaller screens. */
+@media (max-width: 480px) {
+    .search-box {
+        width: 100%;
+    }
+
+    #searchHistorySection {
+        width: 100%;
+    }
 }
