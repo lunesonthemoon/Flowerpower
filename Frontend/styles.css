@@ -97,30 +97,38 @@ align-content: center;
 /* I NEED TO BE LET OUTTTTTTTTTTTTTTTT  */
 /* Search History styling */
 
+/* Search autocomplete dropdown */
+
+.search-box {
+    position: relative;
+    z-index: 1000;
+}
+
+#searchHistorySection[hidden] {
+    display: none !important;
+}
+
 #searchHistorySection {
-    margin-top: 20px;
-    padding: 20px;
-    border: 1px solid #333;
-    border-radius: 10px;
-    background-color: #fff;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin-top: 5px;
+    padding: 5px 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    z-index: 1001;
 }
 
-#searchHistorySection h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 24px;
-    margin-bottom: 15px;
+.search-suggestion {
+    padding: 12px 20px;
+    cursor: pointer;
+    color: #333;
+    background: white;
 }
 
-#searchHistory p {
-    font-family: 'Mona Sans', sans-serif;
-    padding: 10px;
-    margin-bottom: 5px;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-}
-
-#searchHistory small {
-    color: #777;
+.search-suggestion:hover {
+    background-color: #e8f5f5;
 }
