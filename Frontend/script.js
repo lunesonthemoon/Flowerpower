@@ -79,10 +79,10 @@ btnclick.addEventListener("click", () => {
                 updateDiscovery(json.data[0].year);
                 updateGenus(json.data[0].genus);
 
-                searchStatus.textContent = "Search results found!";
+                //searchStatus.textContent = "Search results found!";
 
             } else {
-                searchStatus.textContent = "No plants found. Try another plant name.";
+               // searchStatus.textContent = "No plants found. Try another plant name.";
             }
         })
         .catch(error => {
