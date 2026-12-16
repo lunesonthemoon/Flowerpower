@@ -6,39 +6,47 @@ let savedSearches = [];
 const inputBox = document.getElementById("inputBox");
 const historySection = document.getElementById("searchHistorySection");
 const historyContainer = document.getElementById("searchHistory");
+const searchButton = document.getElementById("search");
 
-// Always start hidden.
+// Keep search suggestions hidden when the page loads.
 historySection.hidden = true;
 
-// Load previous searches without displaying them.
+// Load saved searches without displaying the full history.
 async function getSearchHistory() {
     try {
         const response = await fetch(`${API_URL}/api/search-history`);
 
         if (!response.ok) {
-            throw new Error("Could not load search data of this user.");
+            throw new Error(`History request failed: ${response.status}`);
         }
 
-        savedSearches = await response.json();
+        const history = await response.json();
+
+        savedSearches = Array.isArray(history) ? history : [];
 
     } catch (error) {
         console.error("Search history error:", error);
         savedSearches = [];
+        historySection.hidden = true;
     }
 }
 
-// Show matching suggestions only while typing.
+// Display matching suggestions while the user types.
 function showSuggestions(query) {
     historyContainer.replaceChildren();
 
-    if (!query.trim()) {
+    query = query.trim();
+
+    if (!query) {
         historySection.hidden = true;
         return;
     }
 
-    const matches = savedSearches.filter(item =>
-        item.searchQuery.toLowerCase().includes(query.toLowerCase())
-    );
+    const matches = savedSearches.filter(item => {
+        const searchText = item.searchQuery || "";
+
+        return searchText.toLowerCase().includes(query.toLowerCase());
+    });
 
     if (matches.length === 0) {
         historySection.hidden = true;
@@ -53,8 +61,10 @@ function showSuggestions(query) {
 
         suggestion.addEventListener("click", () => {
             inputBox.value = item.searchQuery;
+
             historySection.hidden = true;
-            document.getElementById("search").click();
+
+            searchButton.click();
         });
 
         historyContainer.appendChild(suggestion);
@@ -63,28 +73,26 @@ function showSuggestions(query) {
     historySection.hidden = false;
 }
 
-// Listen for typing.
+// Listen for typing in the search bar.
 inputBox.addEventListener("input", () => {
     showSuggestions(inputBox.value);
 });
 
-// Close when clicking outside.
+// Hide suggestions when the user clicks outside the search box.
 document.addEventListener("click", event => {
-    if (
-        !event.target.closest(".search-box")
-    ) {
+    if (!event.target.closest(".search-box")) {
         historySection.hidden = true;
     }
 });
 
-// Close with Escape.
+// Hide suggestions when the user presses Escape.
 inputBox.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         historySection.hidden = true;
     }
 });
 
-// Save searches without displaying the entire history.
+// Save searches to MongoDB without displaying the entire history.
 async function saveSearch(searchQuery) {
     try {
         const response = await fetch(`${API_URL}/api/search-history`, {
@@ -96,19 +104,21 @@ async function saveSearch(searchQuery) {
         });
 
         if (!response.ok) {
-            throw new Error("Could not save search");
+            throw new Error(`Save failed: ${response.status}`);
         }
 
-        // Update local suggestions.
-        savedSearches.unshift({
-            searchQuery,
-            dateSearched: new Date()
-        });
+        // Update suggestions immediately.
+        savedSearches = [
+            { searchQuery },
+            ...savedSearches.filter(
+                item => item.searchQuery.toLowerCase() !== searchQuery.toLowerCase()
+            )
+        ];
 
     } catch (error) {
-        console.error("Could not save your dats:", error);
+        console.error("Could not save search:", error);
     }
 }
 
-// Load history in the BG.
+// Load search history silently when the page opens.
 getSearchHistory();
