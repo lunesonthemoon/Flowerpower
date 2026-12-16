@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
     <head>
@@ -33,29 +34,29 @@
                             id="inputBox"
                             placeholder="Search anything"
                             autocomplete="off"
+                            aria-label="Search for a plant"
                         >
 
-                        <button id="search">
+                        <button id="search" type="button" aria-label="Search">
                             <i class="mx-4 rounded fa-solid fa-magnifying-glass"></i>
                         </button>
                     </div>
+
+                    <!-- Search History Dropdown -->
+                    <section id="searchHistorySection" hidden>
+                        <div class="history-heading">
+                            <h2>Search History</h2>
+
+                            <button id="clearHistory" type="button">
+                                Clear History
+                            </button>
+                        </div>
+
+                        <div id="searchHistory"></div>
+                    </section>
+                    <!-- End Search History Dropdown -->
+
                 </div>
-
-                <!-- Search History -->
-                <section id="searchHistorySection" hidden>
-
-                    <div class="history-heading">
-                        <h2>Search History</h2>
-
-                        <button id="clearHistory" type="button">
-                            Clear History
-                        </button>
-                    </div>
-
-                    <div id="searchHistory"></div>
-
-                </section>
-                <!-- End Search History -->
 
                 <!--content-->
                 <div class="row p-2 p-md-4 p-lg-5">
