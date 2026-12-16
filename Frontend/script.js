@@ -1,4 +1,4 @@
-
+(() => {
 let inputBox = document.getElementById("inputBox");
 let btnclick = document.querySelector("button#search");
 let container = document.querySelector("#year");
@@ -133,5 +133,5 @@ function updateDiscovery(Discovery) {
 function updateGenus(Genus) {
     genus_name.textContent = Genus || "Unknown";
 }
-
+})();
 ///AAAAAAAAAAAAA
