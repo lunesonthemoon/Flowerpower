@@ -1,4 +1,4 @@
-
+(() => {
 
     // IMPORTANT CONSTANT VALUES
     const inputBox = document.getElementById("inputBox");
@@ -324,3 +324,4 @@
     }
 
 
+})();
