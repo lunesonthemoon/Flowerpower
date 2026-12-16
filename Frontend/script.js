@@ -1,3 +1,4 @@
+
 let inputBox = document.getElementById("inputBox");
 let btnclick = document.querySelector("button#search");
 let container = document.querySelector("#year");
@@ -7,59 +8,104 @@ let sci_name = document.querySelector("#sci-name");
 let fam_name = document.querySelector("#family-name");
 let genus_name = document.querySelector("#genus");
 
+// Display search messages without changing your HTML file.
+let searchStatus = document.createElement("p");
+searchStatus.id = "search-status";
+
+let searchBox = document.querySelector(".search-box");
+if (searchBox) {
+    searchBox.insertAdjacentElement("afterend", searchStatus);
+}
+
 function resetForm() {
     let form = document.getElementById("myForm");
-    html.reset();
-}btnclick.addEventListener("click", () => {
+    if (form) {
+        form.reset();
+    }
+}
+
+btnclick.addEventListener("click", () => {
 
     const searchQuery = inputBox.value.trim();
 
-    if (!searchQuery) return;
+    if (!searchQuery) {
+        searchStatus.textContent = "Please enter a plant name.";
+        return;
+    }
 
-    saveSearch(searchQuery);
+    // Save search history without stopping the plant search.
+    if (typeof saveSearch === "function") {
+        try {
+            Promise.resolve(saveSearch(searchQuery)).catch(error => {
+                console.error("Search history error:", error);
+            });
+        } catch (error) {
+            console.error("Search history error:", error);
+        }
+    }
 
-    // Clear previous results PLEASE WORKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+    // Clear previous results.
     result_img.innerHTML = "";
-    plant_name.innerHTML = "";
-    sci_name.innerHTML = "";
-    fam_name.innerHTML = "";
-    container.innerHTML = "";
-    genus_name.innerHTML = "";
+    plant_name.textContent = "";
+    sci_name.textContent = "";
+    fam_name.textContent = "";
+    container.textContent = "";
+    genus_name.textContent = "";
 
-    // Continue with your existing Trefle API search HELP MEEEEEEEEEEEEE
-    let url = new URL('https://trefle.io/api/v1/plants/search');
-    url.searchParams.set('token', "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
-    url.searchParams.set('q', inputBox.value);
-    
+    searchStatus.textContent = "Searching for plants...";
+
+    // Continue with your existing Trefle API search.
+    let url = new URL("https://trefle.io/api/v1/plants/search");
+    url.searchParams.set("token", "usr-a7nuvy_6p6rRw8017hnOz9NoExqM7KP47-zbnXcmgZs");
+    url.searchParams.set("q", searchQuery);
+
+    btnclick.disabled = true;
+
     fetch(url.href)
-        .then(response => response.json())
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Trefle API error: " + response.status);
+            }
+            return response.json();
+        })
         .then(json => {
+
             if (json.data && json.data.length > 0) {
+
                 displayImage(json.data[0].image_url);
                 updateCommonName(json.data[0].common_name);
                 updateScientificName(json.data[0].scientific_name);
                 updateFamilyCommonName(json.data[0].family_common_name);
                 updateDiscovery(json.data[0].year);
                 updateGenus(json.data[0].genus);
+
+                searchStatus.textContent = "Search results found!";
+
+            } else {
+                searchStatus.textContent = "No plants found. Try another plant name.";
             }
+        })
+        .catch(error => {
+            console.error("Plant search error:", error);
+            searchStatus.textContent =
+                "Unable to load plant results. Please check the API connection and try again.";
+        })
+        .finally(() => {
+            btnclick.disabled = false;
         });
 });
 
 function displayImage(imageUrl) {
-    console.log(imageUrl);
+
+    if (!imageUrl) {
+        result_img.textContent = "No plant image available.";
+        return;
+    }
+
     let plantImage = document.createElement("img");
     plantImage.src = imageUrl;
 
-    result_img.innerHTML = "";
-    result_img.appendChild(plantImage);
-}
-
-function displayImage(imageUrl) {
-    let plantImage = document.createElement("img");
-    plantImage.src = imageUrl;
-
-    // Force square dimensions and crop to fill
-
+    // Force square dimensions and crop to fill.
     plantImage.style.width = "100%";
     plantImage.style.height = "300px";
     plantImage.style.objectFit = "cover";
@@ -69,34 +115,23 @@ function displayImage(imageUrl) {
 }
 
 function updateCommonName(name) {
-    let nameElement = document.createElement("p");
-    nameElement.textContent = name || "Unknown Plant";
-    plant_name.innerHTML = "";
-    plant_name.appendChild(nameElement);
+    plant_name.textContent = name || "Unknown Plant";
 }
 
 function updateScientificName(ScientificName) {
-    let nameElement = document.createElement("p");
-    nameElement.textContent = ScientificName || "Unknown Plant";
-    sci_name.appendChild(nameElement);
+    sci_name.textContent = ScientificName || "Unknown Plant";
 }
 
 function updateFamilyCommonName(FamilyName) {
-    let nameElement = document.createElement("p");
-    nameElement.textContent = FamilyName || "Unknown Plant";
-    fam_name.appendChild(nameElement);
+    fam_name.textContent = FamilyName || "Unknown Plant";
 }
 
 function updateDiscovery(Discovery) {
-    let nameElement = document.createElement("p");
-    nameElement.textContent = Discovery || "Unknown Date";
-    container.appendChild(nameElement);
+    container.textContent = Discovery || "Unknown Date";
 }
 
 function updateGenus(Genus) {
-    let nameElement = document.createElement("p");
-    nameElement.textContent = Genus || "Unknown";
-    genus_name.appendChild(nameElement);
+    genus_name.textContent = Genus || "Unknown";
 }
 
 ///AAAAAAAAAAAAA
